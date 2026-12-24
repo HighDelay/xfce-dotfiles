@@ -65,8 +65,6 @@ pipewire-jack
 wireplumber
 pavucontrol
 alsa-utils
-easyeffects
-lsp-plugins
 cmus
 mpd
 mpc

@@ -15,7 +15,7 @@ Install the XFCE dotfiles and packages on Arch Linux / Arch-based systems.
 Run as your normal user; package installation uses sudo when needed.
 
   --dry-run        Print planned commands and file changes without writing anything
-  --configs-only   Copy configs, theme, fonts, wallpapers and EasyEffects preset only
+  --configs-only   Copy configs, theme, fonts and wallpapers only
   --packages-only  Install packages and oh-my-zsh only (includes a full system upgrade)
   -h, --help       Show this help
 
@@ -83,7 +83,6 @@ if "$configs"; then
     while IFS= read -r -d '' source; do
         add_file "$source" "$HOME/Pictures/Wallpapers/${source##*/}"
     done < <(find "$repo_dir/wallpapers" -maxdepth 1 -type f ! -name '.*' -print0)
-    add_file "$repo_dir/easyeffects-presets/HighDelay's EZFx Preset.json" "$HOME/.config/easyeffects/output/HighDelay's EZFx Preset.json"
     for target in "${targets[@]}" "$HOME/Pictures/.check" "$HOME/.local/state/xfce-dotfiles/backups/.check"; do
         check_parents "$target"
     done

@@ -1,6 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=EasyEffects
-Exec=easyeffects --gapplication-service
-OnlyShowIn=XFCE;
-Terminal=false

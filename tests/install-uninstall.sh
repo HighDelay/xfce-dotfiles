@@ -105,7 +105,7 @@ lifecycle)
     # The per-file logic is the same for every file, so leave out most theme assets.
     repo="$test_root/repo"
     mkdir -p "$repo/$theme"
-    cp -r "$repo_dir/".{config,xinitrc,xprofile,zshrc} "$repo_dir/"{install.sh,uninstall.sh,packages.txt,easyeffects-presets} "$repo/"
+    cp -r "$repo_dir/".{config,xinitrc,xprofile,zshrc} "$repo_dir/"{install.sh,uninstall.sh,packages.txt} "$repo/"
     mkdir "$repo/wallpapers"
     printf 'default\n' > "$repo/wallpapers/default.png"
     printf 'second\n' > "$repo/wallpapers/second one.jpg"
