@@ -1,0 +1,17 @@
+/* Notification theme for xfce4-notifyd */
+#XfceNotifyWindow {
+    background-color: #0D0F14;
+    border: 2px solid #C83C5E;
+    border-radius: 10px;
+    padding: 6px;
+}
+#XfceNotifyWindow label { color: #F0E4E8; }
+#XfceNotifyWindow label#summary { font-weight: bold; }
+#XfceNotifyWindow button {
+    background: #1A1D26;
+    color: #F0E4E8;
+    border: 1px solid #3A3D4A;
+    border-radius: 6px;
+}
+#XfceNotifyWindow button:hover { background: #C83C5E; }
+#XfceNotifyWindow progressbar progress { background-color: #E84565; }

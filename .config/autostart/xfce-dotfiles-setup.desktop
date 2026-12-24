@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=XFCE dotfiles setup
+Exec=sh -c "cd && exec .config/xfce4/scripts/session-setup.sh"
+OnlyShowIn=XFCE;
+Terminal=false

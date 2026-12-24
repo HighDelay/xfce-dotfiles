@@ -1,0 +1,24 @@
+/* Crimson Rose panel, on top of whichever GTK theme is selected. */
+.xfce4-panel.background {
+    background-color: rgba(13, 15, 20, 0.88);
+    border-bottom: 2px solid rgba(200, 60, 94, 0.45);
+    color: #F0E4E8;
+    font-family: "Cozette", "IPAGothic", monospace;
+}
+.xfce4-panel.background button {
+    border-radius: 6px;
+    padding: 0 6px;
+    color: #8A8494;
+}
+.xfce4-panel.background button:hover {
+    background-color: rgba(200, 60, 94, 0.15);
+    color: #F5A0B3;
+}
+.xfce4-panel.background button:checked {
+    background-color: rgba(232, 69, 101, 0.20);
+    color: #E84565;
+}
+.xfce4-panel.background #clock-button {
+    color: #F0E4E8;
+    font-weight: bold;
+}

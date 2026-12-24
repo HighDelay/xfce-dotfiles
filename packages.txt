@@ -1,0 +1,74 @@
+# Arch Linux official repositories and AUR (marked). One package per line.
+
+# XFCE desktop (X11)
+xorg-server
+xorg-xinit
+xorg-xrandr
+xfce4-session
+xfce4-settings
+xfce4-panel
+xfwm4
+xfdesktop
+xfce4-appfinder
+xfce4-notifyd
+xfce4-power-manager
+xfce4-screensaver
+xfce4-screenshooter
+xfce4-clipman-plugin
+xfce4-genmon-plugin
+xfce4-pulseaudio-plugin
+xfce4-whiskermenu-plugin
+polkit-gnome
+xdg-desktop-portal-gtk
+gnome-keyring
+xclip
+rofi
+
+# Files
+thunar
+thunar-volman
+thunar-archive-plugin
+tumbler
+ffmpegthumbnailer
+gvfs
+
+# Look (the GTK theme is bundled in .local/share/themes)
+papirus-icon-theme
+capitaine-cursors
+noto-fonts
+otf-ipafont
+fontconfig
+# AUR
+cozette-otb
+papirus-folders
+
+# Terminal and tools
+kitty
+zsh
+fastfetch
+htop
+btop
+imagemagick
+libnotify
+# AUR
+xnviewmp
+
+# Audio and music
+pipewire
+pipewire-audio
+pipewire-alsa
+pipewire-pulse
+pipewire-jack
+wireplumber
+pavucontrol
+alsa-utils
+easyeffects
+lsp-plugins
+cmus
+mpd
+mpc
+rmpc
+
+# Vietnamese input
+fcitx5-im
+fcitx5-bamboo

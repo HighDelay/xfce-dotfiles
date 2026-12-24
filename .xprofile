@@ -1,0 +1,16 @@
+#!/bin/sh
+# Session environment, read by ~/.xinitrc and by most display managers.
+
+# Fcitx5 input method (X11 needs these set explicitly)
+export GTK_IM_MODULE=fcitx
+export QT_IM_MODULE=fcitx
+export XMODIFIERS=@im=fcitx
+
+# Make Qt apps follow the GTK theme
+export QT_QPA_PLATFORMTHEME=gtk3
+
+# NVIDIA video acceleration, only when the proprietary driver is loaded
+if [ -e /proc/driver/nvidia/version ]; then
+    export LIBVA_DRIVER_NAME=nvidia
+    export NVD_BACKEND=direct
+fi

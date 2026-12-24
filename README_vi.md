@@ -1,0 +1,35 @@
+# XFCE Dotfiles
+[English](README.md) | **Tiếng Việt**
+
+Cấu hình XFCE của mình cho Arch Linux, dựa trên [dotfiles Hyprland/bspwm](https://github.com/HighDelay/dotfiles). Vẫn giữ tông màu đỏ, hình nền, menu Rofi, config Kitty và hầu hết phím tắt.
+
+> **Trạng thái:** chưa được test trên máy XFCE thật.
+
+## Cài đặt
+
+Chạy bằng user thường, từ TTY hoặc phiên khác không phải XFCE (XFCE sẽ ghi đè cài đặt khi thoát):
+
+```shell
+git clone https://github.com/HighDelay/xfce-dotfiles/
+cd xfce-dotfiles
+bash install.sh --dry-run
+bash install.sh
+```
+
+Script sẽ cập nhật hệ thống, cài các gói trong [`packages.txt`](packages.txt) rồi copy configs. File cũ được sao lưu trong `~/.local/state/xfce-dotfiles/backups/`.
+
+```shell
+bash install.sh --configs-only    # Chỉ copy configs
+bash install.sh --packages-only   # Chỉ cài gói
+bash uninstall.sh                 # Hoàn tác lần cài gần nhất
+```
+
+Khởi động bằng `startx`, hoặc chọn **Xfce Session** trong display manager.
+
+## Giao diện
+
+* **GTK và viền cửa sổ:** [Orchis-Red-Dark](https://github.com/vinceliuice/Orchis-theme) (có sẵn trong repo)
+* **Icon:** Papirus-Dark, thư mục màu đỏ
+* **Con trỏ:** Capitaine Cursors (light)
+
+Bảng phím tắt và các lưu ý khác: [README tiếng Anh](README.md#shortcuts).
