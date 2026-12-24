@@ -87,7 +87,11 @@ make_filler() {
             "$name" "$hex" "$name" "$r" "$g" "$b" "$name" "$r" "$g" "$b"
     done < "$palette" > "$state/fill.sed"
     # Dark text needs a more solid background when a dark wallpaper shows through.
-    if [[ $mode == light ]]; then printf 's/{{opacity}}/0.88/g\n'; else printf 's/{{opacity}}/0.7/g\n'; fi >> "$state/fill.sed"
+    if [[ $mode == light ]]; then
+        printf 's/{{%s}}/%s/g\n' opacity 0.88 panel_background 'alpha(@cr_low, 0.94)' panel_text '@cr_fg'
+    else
+        printf 's/{{%s}}/%s/g\n' opacity 0.7 panel_background 'alpha(shade(@cr_window, 0.85), 0.70)' panel_text 'alpha(@cr_fg, 0.6)'
+    fi >> "$state/fill.sed"
 }
 fill() { sed -f "$state/fill.sed" -- "$config/templates/$1"; }
 

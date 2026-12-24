@@ -11,3 +11,5 @@
 @define-color cr_warning #{{warning}};
 @define-color cr_success #{{success}};
 @define-color cr_on_status #{{on_status}};
+@define-color cr_panel {{panel_background}};
+@define-color cr_panel_dim {{panel_text}};

@@ -195,7 +195,7 @@ EOF
     printf 'x\n' > "$HOME/broken.png"
 
     # Every name that a template uses must exist in every palette.
-    names=$(cat "$HOME/.config/xfce4/colors/templates/"* | grep -oE '\{\{[a-z_]+' | tr -d '{' | sort -u | grep -vx opacity)
+    names=$(cat "$HOME/.config/xfce4/colors/templates/"* | grep -oE '\{\{[a-z_]+' | tr -d '{' | sort -u | grep -vxE 'opacity|panel_background|panel_text')
     for palette in "$HOME/.config/xfce4/colors/"*.palette; do
         for name in $names; do grep -q "^$name " "$palette"; done
     done
@@ -213,6 +213,7 @@ EOF
     [[ $(cat "$gtk") == Crimson-Auto-2 ]]
     grep -q 'mode light' "$state/settings"
     grep -q 'background_opacity 0.88' "$state/kitty.conf"
+    grep -q 'cr_panel alpha(@cr_low, 0.94)' "$HOME/.local/share/themes/Crimson-Auto-2/gtk-3.0/gtk.css"
     if cat "$HOME/.local/share/themes/Crimson-Auto-2/gtk-"*/gtk.css "$HOME/.local/share/plank/themes/Crimson-Auto-2/dock.theme" \
         "$HOME/.local/share/themes/Crimson-Auto-2/xfwm4/themerc" "$state/kitty.conf" "$state/rofi.rasi" | grep '{{\|@DIR@'; then
         printf 'FAIL: unfilled template\n'; exit 1

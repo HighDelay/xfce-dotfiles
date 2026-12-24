@@ -5,7 +5,7 @@ base {{colors.surface_container_lowest.light.hex_stripped}}
 raised {{colors.surface_container_lowest.light.hex_stripped}}
 top {{colors.surface_container_highest.light.hex_stripped}}
 fg {{colors.on_surface.light.hex_stripped}}
-dim {{colors.outline.light.hex_stripped}}
+dim {{colors.on_surface_variant.light.hex_stripped}}
 line {{colors.outline_variant.light.hex_stripped}}
 accent {{colors.primary.light.hex_stripped}}
 accent_text {{colors.primary.light.hex_stripped}}

@@ -8715,3 +8715,28 @@ FIXME this is really an API */
 @define-color BLACK_500 #393634;
 @define-color BLACK_700 #33302F;
 @define-color BLACK_900 #2B2928;
+
+/* XFCE panel. cr_panel is see-through; light mode makes it nearly solid, because dark text
+ * is hard to read when a dark wallpaper shows through. */
+.xfce4-panel.background {
+  background-color: @cr_panel;
+  color: @cr_fg;
+}
+
+.xfce4-panel.background button, .xfce4-panel.background button.flat, .xfce4-panel.background .tasklist button {
+  color: @cr_panel_dim;
+}
+
+.xfce4-panel.background button:hover, .xfce4-panel.background button.flat:hover, .xfce4-panel.background .tasklist button:hover {
+  background-color: alpha(@cr_accent, 0.15);
+  color: @cr_fg;
+}
+
+.xfce4-panel.background button:checked, .xfce4-panel.background button.flat:checked, .xfce4-panel.background .tasklist button:checked {
+  background-color: alpha(@cr_accent, 0.25);
+  color: @cr_fg;
+}
+
+.xfce4-panel.background button#clock-button, .xfce4-panel.background #clock-button {
+  color: @cr_fg;
+}

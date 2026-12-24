@@ -13,3 +13,5 @@
 @define-color cr_success #6BAE8E;
 @define-color cr_on_status rgba(0, 0, 0, 0.87);
 @define-color cr_highlight rgba(255, 255, 255, 0.08);
+@define-color cr_panel alpha(shade(@cr_window, 0.85), 0.70);
+@define-color cr_panel_dim alpha(@cr_fg, 0.6);
