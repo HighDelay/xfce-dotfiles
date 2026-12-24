@@ -157,7 +157,7 @@ EOF
 
 # An icon theme that only swaps the folders and takes everything else from Papirus.
 make_icons() {
-    local colour base name out size file link dirs=
+    local colour base name out size file link target found dirs= version=2
     colour=$(folder_colour)
     base=Papirus-Dark
     [[ $mode == light ]] && base=Papirus-Light
@@ -165,7 +165,7 @@ make_icons() {
     [[ -n $colour && -d /usr/share/icons/$base ]] || return 0
     name="$base-$colour-auto"
     out="$icons/$name"
-    if [[ ! -f $out/index.theme ]]; then
+    if ! grep -qx "X-Made-By-Version=$version" "$out/index.theme" 2>/dev/null; then
         fresh_dir "$out" || return 0
         for size in 22 24 32 48 64; do
             mkdir -p "$out/${size}x$size/places"
@@ -174,11 +174,21 @@ make_icons() {
                 link=${file##*/}
                 ln -s -- "$file" "$out/${size}x$size/places/${link/-$colour/}"
             done
+            # Papirus has other names for the same folders, such as folder-publicshare, and
+            # some point to another alias. Repeat until every one that leads here is covered.
+            found=true
+            while "$found"; do
+                found=false
+                while read -r link target; do
+                    [[ -L $out/${size}x$size/places/$target && ! -L $out/${size}x$size/places/$link ]] || continue
+                    ln -s -- "$target" "$out/${size}x$size/places/$link" && found=true
+                done < <(find "/usr/share/icons/Papirus/${size}x$size/places/" -maxdepth 1 -type l -printf '%f %l\n')
+            done
             dirs+="${size}x$size/places,"
         done
         {
-            printf '[Icon Theme]\nName=%s\nComment=%s with folders matching the wallpaper\nInherits=%s,hicolor\nDirectories=%s\n' \
-                "$name" "$base" "$base" "${dirs%,}"
+            printf '[Icon Theme]\nName=%s\nComment=%s with folders matching the wallpaper\nInherits=%s,hicolor\nDirectories=%s\nX-Made-By-Version=%s\n' \
+                "$name" "$base" "$base" "${dirs%,}" "$version"
             for size in 22 24 32 48 64; do
                 printf '\n[%sx%s/places]\nContext=Places\nSize=%s\nType=Fixed\n' "$size" "$size" "$size"
             done

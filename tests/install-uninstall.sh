@@ -217,6 +217,11 @@ EOF
         "$HOME/.local/share/themes/Crimson-Auto-2/xfwm4/themerc" "$state/kitty.conf" "$state/rofi.rasi" | grep '{{\|@DIR@'; then
         printf 'FAIL: unfilled template\n'; exit 1
     fi
+    # Folder aliases must follow too, where Papirus is installed.
+    if [[ -e /usr/share/icons/Papirus/48x48/places/folder-publicshare.svg ]]; then
+        folder=$(readlink -f "$HOME/.local/share/icons/Papirus-Light-blue-auto/48x48/places/folder-publicshare.svg")
+        [[ ${folder##*/} == folder-blue-* ]]
+    fi
     printf 'PASS: another wallpaper and light mode generate new themes\n'
 
     printf 'Adwaita\n' > "$gtk"
