@@ -14,11 +14,11 @@ bash install.sh --dry-run
 bash install.sh
 ```
 
-This upgrades the system and installs everything in [`packages.txt`](packages.txt) with `yay` or `paru` (it builds `yay` if you have neither), then copies the configs. Files it replaces are backed up in `~/.local/state/xfce-dotfiles/backups/`.
+This upgrades the system and installs everything in [`packages.txt`](packages.txt) with `yay` or `paru` (it builds `yay` if you have neither), sets up zsh, then copies the configs. Files it replaces are backed up in `~/.local/state/xfce-dotfiles/backups/`.
 
 ```shell
 bash install.sh --configs-only    # Copy files only
-bash install.sh --packages-only   # Install packages only
+bash install.sh --packages-only   # Install packages and oh-my-zsh only
 bash uninstall.sh                 # Undo the last install and restore your old files
 ```
 
@@ -38,6 +38,7 @@ fi
 | Icons | [Papirus-Dark](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme) with red folders | Arch package |
 | Cursor | [Capitaine Cursors (light)](https://github.com/keeferrourke/capitaine-cursors) | Arch package |
 | Notifications | Crimson-Rose | This repo |
+| Dock | [plank-reloaded](https://github.com/zquestz/plank-reloaded) with a Crimson-Rose theme | AUR, theme in this repo |
 | Panel colours | `~/.config/gtk-3.0/gtk.css` | This repo |
 
 Orchis is by vinceliuice, under GPL-3.0 (see `COPYING` in the theme folder). The files come from `release/Orchis-Red.tar.xz` at commit `a4c48a42`.
@@ -64,6 +65,8 @@ There are 5 workspaces. For more, raise the count in Settings > Workspaces; the 
 
 ## Good to know
 
+* The dock is always visible, and maximized windows stop above it. Drag apps onto it to pin them, and `Ctrl`+right-click it for settings, including auto-hide. The first login applies my defaults; to apply them again, delete `~/.local/state/xfce-dotfiles/dock-configured`.
+* zsh uses [oh-my-zsh](https://github.com/ohmyzsh/ohmyzsh) with [autosuggestions](https://github.com/zsh-users/zsh-autosuggestions), [syntax highlighting](https://github.com/zsh-users/zsh-syntax-highlighting), [extra completions](https://github.com/zsh-users/zsh-completions) and the [Powerlevel10k](https://github.com/romkatv/powerlevel10k) prompt. The installer clones them into `~/.oh-my-zsh`, skips any that are already there, and makes zsh your login shell. The first terminal you open asks how the prompt should look; run `p10k configure` to change it later. `uninstall.sh` restores your old `.zshrc` but keeps `~/.oh-my-zsh` and the login shell.
 * Desktop icons are off. Turn them on in Settings > Desktop > Icons.
 * [picom](https://github.com/yshui/picom) handles transparency, blur, rounded corners and animations (`~/.config/picom/picom.conf`). XFCE's own compositor is off, because only one can run at a time. To go back to it, run `pkill picom`, turn picom off in Settings > Session and Startup, and turn on Settings > Window Manager Tweaks > Compositor.
 * `mpd.conf` points to my DAC (`hw:2,0`) and music folder. Change both to match your machine.

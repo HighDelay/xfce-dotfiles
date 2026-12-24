@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Dock
+Exec=sh -c "cd && exec .config/xfce4/scripts/dock.sh"
+OnlyShowIn=XFCE;
+Terminal=false

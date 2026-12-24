@@ -41,6 +41,7 @@ otf-ipafont
 fontconfig
 # AUR
 cozette-otb
+plank-reloaded
 papirus-folders
 
 # Terminal and tools

@@ -14,11 +14,11 @@ bash install.sh --dry-run
 bash install.sh
 ```
 
-Script sẽ cập nhật hệ thống, cài các gói trong [`packages.txt`](packages.txt) rồi copy configs. File cũ được sao lưu trong `~/.local/state/xfce-dotfiles/backups/`.
+Script sẽ cập nhật hệ thống, cài các gói trong [`packages.txt`](packages.txt) cài zsh với oh-my-zsh rồi copy configs. File cũ được sao lưu trong `~/.local/state/xfce-dotfiles/backups/`.
 
 ```shell
 bash install.sh --configs-only    # Chỉ copy configs
-bash install.sh --packages-only   # Chỉ cài gói
+bash install.sh --packages-only   # Chỉ cài gói và oh-my-zsh
 bash uninstall.sh                 # Hoàn tác lần cài gần nhất
 ```
 
@@ -29,6 +29,8 @@ Khởi động bằng `startx`, hoặc chọn **Xfce Session** trong display man
 * **GTK và viền cửa sổ:** [Orchis-Red-Dark](https://github.com/vinceliuice/Orchis-theme) (có sẵn trong repo)
 * **Icon:** Papirus-Dark, thư mục màu đỏ
 * **Con trỏ:** Capitaine Cursors (light)
+* **Dock:** plank-reloaded (AUR), theme Crimson-Rose
+* **Terminal:** zsh với oh-my-zsh, autosuggestions, syntax highlighting, completions và prompt Powerlevel10k (chạy `p10k configure` để đổi kiểu)
 * **Trong suốt, blur và animation:** picom (`~/.config/picom/picom.conf`), thay cho compositor của XFCE
 
 Bảng phím tắt và các lưu ý khác: [README tiếng Anh](README.md#shortcuts).

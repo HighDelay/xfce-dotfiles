@@ -40,6 +40,13 @@ EOF
 done
 # Pretend no XFCE processes run, and never signal real ones.
 for command in pgrep pkill; do printf '#!/usr/bin/env bash\nexit 1\n' > "$test_root/bin/$command"; done
+# Pretend to clone, and pretend the login shell is bash.
+cat > "$test_root/bin/git" <<'EOF'
+#!/usr/bin/env bash
+printf 'git %s\n' "$*" >> "$PACKAGE_LOG"
+if [[ $1 == clone ]]; then mkdir -p -- "${@: -1}"; fi
+EOF
+printf '#!/usr/bin/env bash\nprintf "user:x:1000:1000::/home/user:/bin/bash\\n"\n' > "$test_root/bin/getent"
 chmod +x "$test_root/bin/"*
 
 xfwm=.config/xfce4/xfconf/xfce-perchannel-xml/xfwm4.xml
@@ -64,10 +71,20 @@ packages)
     grep -q 'yay -Syu --needed xorg-server' "$PACKAGE_LOG"
     grep -q 'papirus-folders -C red' "$PACKAGE_LOG"
     [[ ! -e $HOME/$xfwm ]]
+    for path in plugins/zsh-{autosuggestions,syntax-highlighting,completions} themes/powerlevel10k; do
+        grep -q "git clone .*/${path#*/}.git $HOME/.oh-my-zsh/custom/$path\$" "$PACKAGE_LOG"
+    done
+    grep -q 'sudo chsh -s /usr/bin/zsh' "$PACKAGE_LOG"
+    # Hide yay from the installer, including a real one installed on this machine.
     mv "$test_root/bin/yay" "$test_root/yay"
+    command() { if [[ $* == '-v yay' ]]; then return 1; fi; builtin command "$@"; }
+    export -f command
     bash "$repo_dir/install.sh" --packages-only > "$test_root/paru.log"
+    unset -f command
     grep -q 'paru -Syu --needed xorg-server' "$PACKAGE_LOG"
-    printf 'PASS: package failure stops file changes; yay/paru use full upgrade\n'
+    # The second run found everything already cloned.
+    [[ $(grep -c '^git clone' "$PACKAGE_LOG") == 5 && ! -e $HOME/.zshrc ]]
+    printf 'PASS: package failure stops file changes; yay/paru use full upgrade; zsh plugins are cloned once\n'
 
     if bash "$repo_dir/install.sh" --configs-only --packages-only > "$test_root/options.log" 2>&1; then
         printf 'FAIL: conflicting options accepted\n'; exit 1
@@ -88,7 +105,7 @@ lifecycle)
     # The per-file logic is the same for every file, so leave out most theme assets.
     repo="$test_root/repo"
     mkdir -p "$repo/$theme"
-    cp -r "$repo_dir/".{config,xinitrc,xprofile} "$repo_dir/"{install.sh,uninstall.sh,packages.txt,wallpaper.png,easyeffects-presets} "$repo/"
+    cp -r "$repo_dir/".{config,xinitrc,xprofile,zshrc} "$repo_dir/"{install.sh,uninstall.sh,packages.txt,wallpaper.png,easyeffects-presets} "$repo/"
     cp -r "$repo_dir/.local/share/fonts" "$repo/.local/share/"
     cp "$repo_dir/$theme/index.theme" "$repo/$theme/"
 
@@ -132,7 +149,7 @@ full)
     diff -r "$repo_dir/.config/xfce4" "$HOME/.config/xfce4" --exclude=wallpaper.png
     cmp "$repo_dir/wallpaper.png" "$HOME/.config/xfce4/wallpaper.png"
     [[ -x $HOME/.config/xfce4/scripts/panel-status.sh && -x $HOME/.config/rofi/powermenu/powermenu.sh ]]
-    [[ -f $HOME/.xinitrc && -f $HOME/.xprofile && -d $HOME/Pictures && ! -e $HOME/.git ]]
+    [[ -f $HOME/.xinitrc && -f $HOME/.xprofile && -f $HOME/.zshrc && -d $HOME/Pictures && ! -e $HOME/.git ]]
     printf 'PASS: full install copies the theme, XFCE settings and session files\n'
     ;;
 *) printf 'Unknown scenario: %s\n' "$scenario" >&2; exit 1 ;;

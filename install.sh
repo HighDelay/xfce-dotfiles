@@ -16,7 +16,7 @@ Run as your normal user; package installation uses sudo when needed.
 
   --dry-run        Print planned commands and file changes without writing anything
   --configs-only   Copy configs, theme, fonts, wallpaper and EasyEffects preset only
-  --packages-only  Install packages only (includes a full system upgrade)
+  --packages-only  Install packages and oh-my-zsh only (includes a full system upgrade)
   -h, --help       Show this help
 
 Changes are recorded in ~/.local/state/xfce-dotfiles/backups/<unique-dir>/.
@@ -77,7 +77,7 @@ if "$configs"; then
     while IFS= read -r -d '' source; do
         relative=${source#"$repo_dir/"}
         add_file "$source" "$HOME/$relative"
-    done < <(find "$repo_dir/.config" "$repo_dir/.local/share" "$repo_dir/.xinitrc" "$repo_dir/.xprofile" -type f -print0)
+    done < <(find "$repo_dir/.config" "$repo_dir/.local/share" "$repo_dir/.xinitrc" "$repo_dir/.xprofile" "$repo_dir/.zshrc" -type f -print0)
     add_file "$repo_dir/wallpaper.png" "$HOME/.config/xfce4/wallpaper.png"
     add_file "$repo_dir/easyeffects-presets/HighDelay's EZFx Preset.json" "$HOME/.config/easyeffects/output/HighDelay's EZFx Preset.json"
     for target in "${targets[@]}" "$HOME/Pictures/.check" "$HOME/.local/state/xfce-dotfiles/backups/.check"; do
@@ -95,6 +95,15 @@ if "$configs"; then
         fi
     fi
 fi
+
+# Existing copies are left alone, so local changes and a previous oh-my-zsh install are kept.
+clone_missing() {
+    if [[ -e $2 ]]; then
+        printf '  Already present: %s\n' "$2"
+    else
+        run git clone --depth=1 "$1" "$2"
+    fi
+}
 
 if "$packages"; then
     command -v pacman >/dev/null || die 'Package installation requires Arch Linux / pacman. Use --configs-only on other distributions.'
@@ -134,6 +143,19 @@ if "$packages"; then
     run "$helper" -Syu --needed "${package_list[@]}"
     printf '\nSetting Papirus folder icons to red.\n'
     run papirus-folders -C red --theme Papirus-Dark || printf 'Could not recolour folders; run papirus-folders -C red --theme Papirus-Dark later.\n'
+
+    printf '\nSetting up zsh with oh-my-zsh, its plugins and Powerlevel10k.\n'
+    omz="$HOME/.oh-my-zsh"
+    clone_missing https://github.com/ohmyzsh/ohmyzsh.git "$omz"
+    for plugin in zsh-autosuggestions zsh-syntax-highlighting zsh-completions; do
+        clone_missing "https://github.com/zsh-users/$plugin.git" "$omz/custom/plugins/$plugin"
+    done
+    clone_missing https://github.com/romkatv/powerlevel10k.git "$omz/custom/themes/powerlevel10k"
+    user=$(id -un)
+    login_shell=$(getent passwd "$user" | cut -d: -f7)
+    if [[ $login_shell != */zsh ]]; then
+        run sudo chsh -s /usr/bin/zsh "$user" || printf 'Could not change the login shell; run chsh -s /usr/bin/zsh later.\n'
+    fi
 fi
 
 install_file() {
@@ -196,4 +218,5 @@ if "$dry_run"; then
 else
     printf '\nInstallation complete. Backups: %s\n' "${backup_dir:-none needed}"
     printf 'Log out, then run startx from a TTY or pick Xfce Session in your display manager.\n'
+    printf 'The first terminal you open asks how the Powerlevel10k prompt should look.\n'
 fi
