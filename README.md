@@ -67,6 +67,6 @@ There are 5 workspaces. For more, raise the count in Settings > Workspaces; the 
 ## Good to know
 
 * Desktop icons are off. Turn them on in Settings > Desktop > Icons.
-* XFCE's compositor has no blur, so Rofi and Kitty are less transparent than on Hyprland.
+* [picom](https://github.com/yshui/picom) handles transparency, blur, rounded corners and animations (`~/.config/picom/picom.conf`). XFCE's own compositor is off, because only one can run at a time. To go back to it, run `pkill picom`, turn picom off in Settings > Session and Startup, and turn on Settings > Window Manager Tweaks > Compositor.
 * `mpd.conf` points to my DAC (`hw:2,0`) and music folder. Change both to match your machine.
 * Files in `etc/` are not installed. Copy them yourself if you want them: flat mouse acceleration and sound card order.

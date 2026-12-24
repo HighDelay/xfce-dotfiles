@@ -8,6 +8,7 @@ xfce4-session
 xfce4-settings
 xfce4-panel
 xfwm4
+picom
 xfdesktop
 xfce4-appfinder
 xfce4-notifyd
