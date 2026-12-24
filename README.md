@@ -3,8 +3,6 @@
 
 My XFCE setup for Arch Linux, based on my [Hyprland/bspwm dotfiles](https://github.com/HighDelay/dotfiles). It keeps the same crimson colours, wallpaper, Rofi menus, Kitty config and most shortcuts, on a normal desktop with floating windows.
 
-> **Status:** not tested on a real XFCE session yet.
-
 ## Install
 
 Run as your normal user, from a TTY or any session other than XFCE (XFCE overwrites its settings when it closes):
