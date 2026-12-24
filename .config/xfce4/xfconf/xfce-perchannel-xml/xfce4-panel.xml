@@ -18,12 +18,13 @@
         <value type="int" value="3"/>
         <value type="int" value="4"/>
         <value type="int" value="5"/>
-        <value type="int" value="6"/>
         <value type="int" value="7"/>
         <value type="int" value="8"/>
         <value type="int" value="9"/>
         <value type="int" value="10"/>
         <value type="int" value="11"/>
+        <value type="int" value="6"/>
+        <value type="int" value="13"/>
         <value type="int" value="12"/>
       </property>
     </property>
@@ -84,6 +85,13 @@
     </property>
     <property name="plugin-12" type="string" value="genmon">
       <property name="command" type="string" value="sh -c 'exec &quot;$HOME/.config/xfce4/scripts/panel-status.sh&quot; power'"/>
+      <property name="use-label" type="bool" value="false"/>
+      <property name="update-period" type="int" value="3600000"/>
+      <property name="font" type="string" value="Cozette 12"/>
+      <property name="enable-single-row" type="bool" value="true"/>
+    </property>
+    <property name="plugin-13" type="string" value="genmon">
+      <property name="command" type="string" value="sh -c 'exec &quot;$HOME/.config/xfce4/scripts/panel-status.sh&quot; mode'"/>
       <property name="use-label" type="bool" value="false"/>
       <property name="update-period" type="int" value="3600000"/>
       <property name="font" type="string" value="Cozette 12"/>

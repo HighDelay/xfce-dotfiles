@@ -128,6 +128,13 @@ elif (( skipped )); then
     printf '\nKept %s edited file(s). Back them up elsewhere and remove them, then rerun to finish.\n' "$skipped"
 else
     mv -- "$backup_dir/manifest" "$backup_dir/manifest.uninstalled"
+    # Themes that colors.sh generated; each one holds a marker file.
+    for generated in "$HOME/.local/share/themes/Crimson-Auto-"[12] "$HOME/.local/share/plank/themes/Crimson-Auto-"[12] \
+        "$HOME/.local/share/icons/Papirus-"*-auto; do
+        if [[ -f $generated/.made-by-xfce-dotfiles && ! -L $generated ]]; then rm -r -- "$generated"; fi
+    done
+    colors="$HOME/.local/state/xfce-dotfiles/colors"
+    if [[ -d $colors && ! -L $colors ]]; then rm -r -- "$colors"; fi
     if command -v fc-cache >/dev/null; then fc-cache -f "$HOME/.local/share/fonts"; fi
     printf '\nDotfiles uninstalled. Original backups remain at %s\n' "$backup_dir/files"
 fi

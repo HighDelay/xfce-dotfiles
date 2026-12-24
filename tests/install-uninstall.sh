@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Isolated integration checks; package tools are mocked, no packages are installed.
-# Usage: bash tests/install-uninstall.sh [packages|lifecycle|full]
+# Usage: bash tests/install-uninstall.sh [packages|lifecycle|full|colors]
 # Without an argument all scenarios run at once, each in its own home directory.
 set -Eeuo pipefail
 repo_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
 
 if (( $# == 0 )); then
     pids=()
-    for scenario in packages lifecycle full; do
+    for scenario in packages lifecycle full colors; do
         bash "${BASH_SOURCE[0]}" "$scenario" &
         pids+=("$!")
     done
@@ -50,7 +50,7 @@ printf '#!/usr/bin/env bash\nprintf "user:x:1000:1000::/home/user:/bin/bash\\n"\
 chmod +x "$test_root/bin/"*
 
 xfwm=.config/xfce4/xfconf/xfce-perchannel-xml/xfwm4.xml
-theme=.local/share/themes/Orchis-Red-Dark
+theme=.local/share/themes/Crimson-Rose
 latest_record() {
     local manifest result=
     for manifest in "$HOME/.local/state/xfce-dotfiles/backups/"*/manifest; do
@@ -151,6 +151,88 @@ full)
     [[ -x $HOME/.config/xfce4/scripts/panel-status.sh && -x $HOME/.config/rofi/powermenu/powermenu.sh ]]
     [[ -f $HOME/.xinitrc && -f $HOME/.xprofile && -f $HOME/.zshrc && -d $HOME/Pictures && ! -e $HOME/.git ]]
     printf 'PASS: full install copies the theme, XFCE settings and session files\n'
+    ;;
+colors)
+    # Settings live in plain files here, so the real session is never changed.
+    export SETTINGS="$test_root/settings"
+    mkdir -p "$SETTINGS"
+    cat > "$test_root/bin/xfconf-query" <<'EOF'
+#!/usr/bin/env bash
+channel='' property='' value='' list=false
+while (( $# )); do
+    case $1 in
+        -c) channel=$2; shift ;;
+        -p) property=$2; shift ;;
+        -s) value=$2; shift ;;
+        -t) shift ;;
+        -l) list=true ;;
+    esac
+    shift
+done
+file="$SETTINGS/$channel${property//\//@}"
+if "$list"; then echo /backdrop/screen0/monitorX/workspace0/last-image
+elif [[ -n $value ]]; then printf '%s\n' "$value" > "$file"
+else cat "$file" 2>/dev/null; fi
+EOF
+    cat > "$test_root/bin/matugen" <<'EOF'
+#!/usr/bin/env bash
+[[ $2 != *broken* ]] || exit 1
+for mode in dark light; do
+    sed 's/{{colors\.[a-z_.]*}}/3366CC/' "$HOME/.config/xfce4/colors/wallpaper-$mode.palette" \
+        > "$HOME/.local/state/xfce-dotfiles/colors/wallpaper-$mode.palette"
+done
+EOF
+    printf '#!/usr/bin/env bash\nexit 1\n' > "$test_root/bin/gsettings"
+    chmod +x "$test_root/bin/"*
+    bash "$repo_dir/install.sh" --configs-only > "$test_root/install.log"
+    colors="$HOME/.config/xfce4/scripts/colors.sh"
+    state="$HOME/.local/state/xfce-dotfiles/colors"
+    image="$SETTINGS/xfce4-desktop@backdrop@screen0@monitorX@workspace0@last-image"
+    gtk="$SETTINGS/xsettings@Net@ThemeName"
+    border="$SETTINGS/xfwm4@general@theme"
+    printf 'Crimson-Rose\n' | tee "$gtk" > "$border"
+    printf 'picture\n' > "$HOME/my picture.png"
+    printf 'x\n' > "$HOME/broken.png"
+
+    # Every name that a template uses must exist in every palette.
+    names=$(cat "$HOME/.config/xfce4/colors/templates/"* | grep -oE '\{\{[a-z_]+' | tr -d '{' | sort -u | grep -vx opacity)
+    for palette in "$HOME/.config/xfce4/colors/"*.palette; do
+        for name in $names; do grep -q "^$name " "$palette"; done
+    done
+    printf '%s\n' "$HOME/.config/xfce4/wallpaper.png" > "$image"
+    bash "$colors" apply
+    [[ $(cat "$gtk") == Crimson-Rose && ! -e $state/kitty.conf ]]
+    printf 'PASS: the bundled wallpaper keeps the default colours\n'
+
+    printf '%s\n' "$HOME/my picture.png" > "$image"
+    bash "$colors" apply
+    [[ $(cat "$gtk") == Crimson-Auto-1 && $(cat "$border") == Crimson-Auto-1 ]]
+    grep -q 'cr_accent #3366CC' "$HOME/.local/share/themes/Crimson-Auto-1/gtk-3.0/gtk.css"
+    bash "$HOME/.config/xfce4/scripts/panel-status.sh" mode | grep -q 'colors.sh" toggle'
+    bash "$colors" toggle
+    [[ $(cat "$gtk") == Crimson-Auto-2 ]]
+    grep -q 'mode light' "$state/settings"
+    grep -q 'background_opacity 0.88' "$state/kitty.conf"
+    if cat "$HOME/.local/share/themes/Crimson-Auto-2/gtk-"*/gtk.css "$HOME/.local/share/plank/themes/Crimson-Auto-2/dock.theme" \
+        "$HOME/.local/share/themes/Crimson-Auto-2/xfwm4/themerc" "$state/kitty.conf" "$state/rofi.rasi" | grep '{{\|@DIR@'; then
+        printf 'FAIL: unfilled template\n'; exit 1
+    fi
+    printf 'PASS: another wallpaper and light mode generate new themes\n'
+
+    printf 'Adwaita\n' > "$gtk"
+    bash "$colors" dark
+    [[ $(cat "$gtk") == Adwaita ]]
+    printf 'Crimson-Rose\n' > "$gtk"
+    printf '%s\n' "$HOME/broken.png" > "$image"
+    bash "$colors" apply 2> "$test_root/broken.log"
+    [[ $(cat "$gtk") == Crimson-Rose && ! -e $state/kitty.conf ]]
+    printf 'PASS: keeps a theme the user picked; an unreadable wallpaper falls back to crimson\n'
+
+    mkdir -p "$HOME/.local/share/icons/Papirus-mine-auto"
+    bash "$repo_dir/uninstall.sh" > "$test_root/uninstall.log"
+    [[ ! -e $state && ! -e $HOME/.local/share/themes/Crimson-Auto-1 && ! -e $HOME/.local/share/themes/Crimson-Auto-2 ]]
+    [[ ! -e $HOME/.local/share/plank/themes/Crimson-Auto-1 && -d $HOME/.local/share/icons/Papirus-mine-auto ]]
+    printf 'PASS: uninstall removes the generated themes and nothing else\n'
     ;;
 *) printf 'Unknown scenario: %s\n' "$scenario" >&2; exit 1 ;;
 esac

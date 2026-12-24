@@ -1,0 +1,13 @@
+@import url("../../Crimson-Rose/@DIR@/gtk.css");
+@define-color cr_window #{{window}};
+@define-color cr_low #{{low}};
+@define-color cr_base #{{base}};
+@define-color cr_raised #{{raised}};
+@define-color cr_top #{{top}};
+@define-color cr_fg #{{fg}};
+@define-color cr_accent #{{accent}};
+@define-color cr_accent_text #{{accent_text}};
+@define-color cr_error #{{error}};
+@define-color cr_warning #{{warning}};
+@define-color cr_success #{{success}};
+@define-color cr_on_status #{{on_status}};

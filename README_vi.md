@@ -26,7 +26,8 @@ Khởi động bằng `startx`, hoặc chọn **Xfce Session** trong display man
 
 ## Giao diện
 
-* **GTK và viền cửa sổ:** [Orchis-Red-Dark](https://github.com/vinceliuice/Orchis-theme) (có sẵn trong repo)
+* **GTK và viền cửa sổ:** Crimson-Rose, dựa trên [Orchis](https://github.com/vinceliuice/Orchis-theme) (có sẵn trong repo)
+* **Màu theo hình nền:** đổi hình nền trong Settings > Desktop thì màu của cả desktop đổi theo (matugen). Nút mặt trời/mặt trăng trên panel hoặc `Super+Shift+T` để chuyển sáng/tối. Muốn luôn giữ màu đỏ: `~/.config/xfce4/scripts/colors.sh crimson`
 * **Icon:** Papirus-Dark, thư mục màu đỏ
 * **Con trỏ:** Capitaine Cursors (light)
 * **Dock:** plank-reloaded (AUR), theme Crimson-Rose

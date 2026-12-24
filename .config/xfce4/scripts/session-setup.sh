@@ -13,8 +13,3 @@ while read -r monitor; do
             ;;
     esac
 done < <(xrandr --listactivemonitors | awk 'NR > 1 { print $NF }')
-
-# Ask GTK4/libadwaita apps and browsers for their dark style
-if command -v gsettings >/dev/null; then
-    gsettings set org.gnome.desktop.interface color-scheme prefer-dark
-fi

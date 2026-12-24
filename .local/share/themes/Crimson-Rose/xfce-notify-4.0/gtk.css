@@ -1,17 +1,24 @@
 /* Notification theme for xfce4-notifyd */
+@define-color notify_bg rgba(13, 15, 20, 0.80);
+@define-color notify_fg #F0E4E8;
+@define-color notify_button #1A1D26;
+@define-color notify_line #3A3D4A;
+@define-color notify_accent #C83C5E;
+@define-color notify_bright #E84565;
+
 #XfceNotifyWindow {
-    background-color: rgba(13, 15, 20, 0.80);
-    border: 2px solid #C83C5E;
+    background-color: @notify_bg;
+    border: 2px solid @notify_accent;
     border-radius: 10px;
     padding: 6px;
 }
-#XfceNotifyWindow label { color: #F0E4E8; }
+#XfceNotifyWindow label { color: @notify_fg; }
 #XfceNotifyWindow label#summary { font-weight: bold; }
 #XfceNotifyWindow button {
-    background: #1A1D26;
-    color: #F0E4E8;
-    border: 1px solid #3A3D4A;
+    background: @notify_button;
+    color: @notify_fg;
+    border: 1px solid @notify_line;
     border-radius: 6px;
 }
-#XfceNotifyWindow button:hover { background: #C83C5E; }
-#XfceNotifyWindow progressbar progress { background-color: #E84565; }
+#XfceNotifyWindow button:hover { background: @notify_accent; color: white; }
+#XfceNotifyWindow progressbar progress { background-color: @notify_bright; }

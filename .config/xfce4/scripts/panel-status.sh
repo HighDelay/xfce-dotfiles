@@ -2,11 +2,32 @@
 # Output for the Generic Monitor panel plugins.
 #   panel-status.sh stats   IP, CPU, temperature and free disk space
 #   panel-status.sh power   power menu button
+#   panel-status.sh mode    button that switches between dark and light
+
+# Colours, replaced by the current palette when colors.sh made one
+red=E84565 green=6BAE8E yellow=E8A86D cyan=5AA5B5 dim=8A8494 bright=E84565
+palette="$HOME/.local/state/xfce-dotfiles/colors/current.palette"
+if [[ -r $palette ]]; then
+    while read -r name value; do
+        case $name in
+            red|green|yellow|cyan|dim|bright) [[ $value =~ ^[0-9A-Fa-f]{6}$ ]] && declare "$name=$value" ;;
+        esac
+    done < "$palette"
+fi
 
 if [[ ${1:-stats} == power ]]; then
-    printf '<txt><span color="#E84565"> 󰐥 </span></txt>\n'
+    printf '<txt><span color="#%s"> 󰐥 </span></txt>\n' "$bright"
     printf '<txtclick>"%s/.config/rofi/powermenu/powermenu.sh"</txtclick>\n' "$HOME"
     printf '<tool>Power menu</tool>\n'
+    exit
+fi
+
+if [[ ${1:-stats} == mode ]]; then
+    icon=󰖔 next=light
+    if grep -qx 'mode light' "$HOME/.local/state/xfce-dotfiles/colors/settings" 2>/dev/null; then icon=󰖙 next=dark; fi
+    printf '<txt><span color="#%s"> %s </span></txt>\n' "$yellow" "$icon"
+    printf '<txtclick>"%s/.config/xfce4/scripts/colors.sh" toggle</txtclick>\n' "$HOME"
+    printf '<tool>Switch to %s mode</tool>\n' "$next"
     exit
 fi
 
@@ -36,18 +57,18 @@ disk=$(df -h --output=avail / | tail -n 1 | tr -d ' ')
 
 out=
 if [[ -n $ip ]]; then
-    out+="<span color=\"#5AA5B5\">󰈁 $ip</span>  "
+    out+="<span color=\"#$cyan\">󰈁 $ip</span>  "
 else
-    out+="<span color=\"#E84565\">󰈂 Off</span>  "
+    out+="<span color=\"#$red\">󰈂 Off</span>  "
 fi
-out+="<span color=\"#6BAE8E\">󰻠 $cpu%</span>  "
+out+="<span color=\"#$green\">󰻠 $cpu%</span>  "
 if [[ -n $temp ]]; then
     temp=$((temp / 1000))
-    color='#E8A86D'
-    (( temp >= 80 )) && color='#E84565'
+    color="#$yellow"
+    (( temp >= 80 )) && color="#$red"
     out+="<span color=\"$color\">󰔏 $temp°</span>  "
 fi
-out+="<span color=\"#8A8494\">󰋊 $disk</span>"
+out+="<span color=\"#$dim\">󰋊 $disk</span>"
 
 printf '<txt>%s</txt>\n' "$out"
 printf '<txtclick>kitty --single-instance btop</txtclick>\n'

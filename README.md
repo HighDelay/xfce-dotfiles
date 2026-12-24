@@ -34,14 +34,31 @@ fi
 
 | Part | Theme | Where it comes from |
 | --- | --- | --- |
-| GTK and window borders | [Orchis-Red-Dark](https://github.com/vinceliuice/Orchis-theme) | Bundled, prebuilt by its author |
+| GTK and window borders | Crimson-Rose, based on [Orchis](https://github.com/vinceliuice/Orchis-theme) | This repo |
 | Icons | [Papirus-Dark](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme) with red folders | Arch package |
 | Cursor | [Capitaine Cursors (light)](https://github.com/keeferrourke/capitaine-cursors) | Arch package |
 | Notifications | Crimson-Rose | This repo |
 | Dock | [plank-reloaded](https://github.com/zquestz/plank-reloaded) with a Crimson-Rose theme | AUR, theme in this repo |
 | Panel colours | `~/.config/gtk-3.0/gtk.css` | This repo |
 
-Orchis is by vinceliuice, under GPL-3.0 (see `COPYING` in the theme folder). The files come from `release/Orchis-Red.tar.xz` at commit `a4c48a42`.
+The GTK theme is a modified copy of Orchis-Red-Dark by vinceliuice, under GPL-3.0 (see `COPYING` in the theme folder). The original files come from `release/Orchis-Red.tar.xz` at commit `a4c48a42`. The hard-coded colours are now names, defined in `gtk-3.0/colors.css` and `gtk-4.0/colors.css`.
+
+## Colours from your wallpaper
+
+Set a wallpaper in Settings > Desktop and the desktop takes its colours: GTK apps, window borders, panel, dock, Rofi, Kitty, notifications and folder icons. [matugen](https://github.com/InioX/matugen) picks them the way Material You does on Android. The bundled wallpaper keeps the crimson colours.
+
+The sun/moon button in the panel or `Super+Shift+T` switches between dark and light. For the rest there is a command:
+
+```shell
+~/.config/xfce4/scripts/colors.sh crimson            # Always crimson, whatever the wallpaper
+~/.config/xfce4/scripts/colors.sh wallpaper          # Follow the wallpaper again
+~/.config/xfce4/scripts/colors.sh style expressive   # Or vibrant (default), tonal-spot, content, monochrome...
+```
+
+* Some open GTK4 apps may need a restart. Apps with their own themes, such as Discord and Edge, don't take the colours.
+* Papirus folders come in fixed colours, so the nearest one is used.
+* If you pick another GTK, border, icon or dock theme yourself, the script leaves it alone.
+* The palettes and templates are in `~/.config/xfce4/colors/`.
 
 ## Shortcuts
 
@@ -58,6 +75,7 @@ Orchis is by vinceliuice, under GPL-3.0 (see `COPYING` in the theme folder). The
 | `Super+Shift+H` / `L` | Move window to the left / right monitor |
 | `Super` + left / right drag | Move / resize window |
 | `Print` / `Ctrl+Print` / `Super+Shift+S` | Screenshot: screen / window / region |
+| `Super+Shift+T` | Switch between dark and light |
 | `Alt+F4` | Power menu |
 | `Ctrl+Alt+L` / `Super+Alt+Q` | Lock / log out |
 

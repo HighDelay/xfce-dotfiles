@@ -5,4 +5,8 @@
     selected:       #C83C5EFF;
     active:         #6BAE8EFF;
     urgent:         #E84565FF;
+    on-selected:    #0D0F1495;
 }
+
+/* Written by colors.sh for wallpaper or light colours; missing with the default ones */
+?import "~/.local/state/xfce-dotfiles/colors/rofi.rasi"

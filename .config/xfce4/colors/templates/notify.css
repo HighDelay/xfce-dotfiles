@@ -1,0 +1,7 @@
+@import url("../../Crimson-Rose/xfce-notify-4.0/gtk.css");
+@define-color notify_bg rgba({{panel.rgb}}, 0.80);
+@define-color notify_fg #{{fg}};
+@define-color notify_button #{{base}};
+@define-color notify_line #{{line}};
+@define-color notify_accent #{{accent}};
+@define-color notify_bright #{{bright}};

@@ -35,6 +35,7 @@ gvfs
 
 # Look (the GTK theme is bundled in .local/share/themes)
 papirus-icon-theme
+matugen
 capitaine-cursors
 noto-fonts
 otf-ipafont

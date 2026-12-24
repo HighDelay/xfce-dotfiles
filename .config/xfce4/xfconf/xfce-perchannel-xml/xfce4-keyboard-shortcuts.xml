@@ -9,6 +9,7 @@
       <property name="&lt;Super&gt;space" type="string" value="sh -c 'exec rofi -show drun -theme &quot;$HOME/.config/rofi/config.rasi&quot;'"/>
       <property name="&lt;Super&gt;Tab" type="string" value="sh -c 'exec rofi -show window -theme &quot;$HOME/.config/rofi/config.rasi&quot;'"/>
       <property name="&lt;Super&gt;v" type="string" value="xfce4-popup-clipman"/>
+      <property name="&lt;Shift&gt;&lt;Super&gt;t" type="string" value="sh -c 'exec &quot;$HOME/.config/xfce4/scripts/colors.sh&quot; toggle'"/>
       <property name="&lt;Alt&gt;F4" type="string" value="sh -c 'exec &quot;$HOME/.config/rofi/powermenu/powermenu.sh&quot;'"/>
       <property name="&lt;Alt&gt;&lt;Super&gt;q" type="string" value="xfce4-session-logout"/>
       <property name="&lt;Primary&gt;&lt;Alt&gt;l" type="string" value="xflock4"/>

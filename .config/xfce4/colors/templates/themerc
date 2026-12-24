@@ -1,0 +1,4 @@
+active_color_2=#{{base}}
+inactive_color_1=#{{low}}
+active_text_color=#{{fg}}
+inactive_text_color=#{{dim}}

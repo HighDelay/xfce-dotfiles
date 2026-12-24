@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Wallpaper colours
+Exec=sh -c "cd && exec .config/xfce4/scripts/colors.sh watch"
+OnlyShowIn=XFCE;
+Terminal=false

@@ -1,0 +1,25 @@
+button_offset=3
+button_spacing=0
+show_app_icon=false
+full_width_title=true
+frame_border_top=6
+maximized_offset=0
+
+
+shadow_delta_height=2
+shadow_delta_width=0
+shadow_delta_x=0
+shadow_delta_y=-5
+shadow_opacity=40
+
+title_horizontal_offset=1
+title_shadow_active=false
+title_shadow_inactive=false
+title_vertical_offset_active=1
+title_vertical_offset_inactive=1
+
+# Colours. The images use these names, so nothing else needs editing to recolour the borders.
+active_color_2=#1A1D26
+inactive_color_1=#161922
+active_text_color=#F0E4E8
+inactive_text_color=#8A8494

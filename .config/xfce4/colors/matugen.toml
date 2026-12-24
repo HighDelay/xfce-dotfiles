@@ -1,0 +1,18 @@
+# Turns a wallpaper into the two palettes, dark and light. colors.sh does the rest.
+[config]
+
+# Terminal and status colours keep their meaning, shifted slightly towards the wallpaper.
+[config.custom_colors]
+red = { color = "#D8405A", blend = true }
+green = { color = "#3F9E6E", blend = true }
+yellow = { color = "#D08A2E", blend = true }
+blue = { color = "#3F7FC4", blend = true }
+cyan = { color = "#3F9FB0", blend = true }
+
+[templates.dark]
+input_path = "wallpaper-dark.palette"
+output_path = "~/.local/state/xfce-dotfiles/colors/wallpaper-dark.palette"
+
+[templates.light]
+input_path = "wallpaper-light.palette"
+output_path = "~/.local/state/xfce-dotfiles/colors/wallpaper-light.palette"

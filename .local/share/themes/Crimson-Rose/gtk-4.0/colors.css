@@ -1,0 +1,17 @@
+/* The colours of the whole theme. The wallpaper colours replace these names from a small
+ * generated theme, so this file always holds the Crimson Rose defaults. */
+@define-color cr_window #12141B;
+@define-color cr_low #161922;
+@define-color cr_base #1A1D26;
+@define-color cr_raised #252936;
+@define-color cr_top #323747;
+@define-color cr_fg #F0E4E8;
+@define-color cr_accent #C83C5E;
+@define-color cr_accent_text #F0708C;
+@define-color cr_error #F2555A;
+@define-color cr_warning #E8A86D;
+@define-color cr_success #6BAE8E;
+@define-color cr_on_status rgba(0, 0, 0, 0.87);
+@define-color cr_highlight rgba(255, 255, 255, 0.08);
+@define-color accent_bg_color @cr_accent;
+@define-color accent_fg_color white;
