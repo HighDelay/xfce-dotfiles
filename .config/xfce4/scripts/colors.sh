@@ -161,7 +161,7 @@ EOF
 
 # An icon theme that only swaps the folders and takes everything else from Papirus.
 make_icons() {
-    local colour base name out size file link target found dirs= version=2
+    local colour base name out size file link target found dirs= version=3
     colour=$(folder_colour)
     base=Papirus-Dark
     [[ $mode == light ]] && base=Papirus-Light
@@ -197,8 +197,21 @@ make_icons() {
                 printf '\n[%sx%s/places]\nContext=Places\nSize=%s\nType=Fixed\n' "$size" "$size" "$size"
             done
         } > "$out/index.theme"
+        # Without a cache, the Appearance settings show a warning next to the theme.
+        if command -v gtk-update-icon-cache >/dev/null; then gtk-update-icon-cache -q -f "$out" 2>/dev/null; fi
     fi
     icon_theme=$name
+}
+
+# Remove the icon themes of earlier wallpapers. The colour in use and the one before it stay,
+# in dark and light, because open programs may still be reading them.
+clean_icons() {
+    local dir colour
+    for dir in "$icons/Papirus-"*-auto; do
+        colour=${dir%-auto} colour=${colour##*-}
+        [[ $1 == *-"$colour"-auto || $2 == *-"$colour"-auto ]] && continue
+        if [[ -f $dir/$marker && ! -L $dir ]]; then rm -rf -- "$dir"; fi
+    done
 }
 
 # --- applying -------------------------------------------------------------------------
@@ -212,7 +225,7 @@ set_theme() {
 }
 
 apply() {
-    local name=Crimson-Rose current ours='^(Crimson-(Rose|Auto-[12])|Orchis-Red-Dark)$' file palette icon_theme=Papirus-Dark
+    local name=Crimson-Rose current ours='^(Crimson-(Rose|Auto-[12])|Orchis-Red-Dark)$' file palette icon_theme=Papirus-Dark old_icons
     choose_palette
     if [[ $palette != "$config/crimson-dark.palette" ]]; then
         # Programs reload a theme when its name changes, so take turns between two.
@@ -223,7 +236,7 @@ apply() {
         make_themes "$name" || return 1
         make_icons
         for file in kitty.conf rofi.rasi; do
-            fill "$file" > "$state/$file.new" && mv -f -- "$state/$file.new" "$state/$file"
+            fill "$file" | sed "s/{{icon_theme}}/$icon_theme/" > "$state/$file.new" && mv -f -- "$state/$file.new" "$state/$file"
         done
         cp -- "$palette" "$state/current.palette"
     else
@@ -233,6 +246,7 @@ apply() {
     set_theme xsettings /Net/ThemeName "$name" "$ours"
     # The tray colours its icons when the icon theme changes, so let it get the new theme first.
     sleep 0.4
+    old_icons=$(xfconf-query -c xsettings -p /Net/IconThemeName 2>/dev/null)
     set_theme xsettings /Net/IconThemeName "$icon_theme" '^Papirus(-Dark|-Light)?(-[a-z]+-auto)?$'
     set_theme xfwm4 /general/theme "$name" "$ours"
     set_theme xfce4-notifyd /theme "$name" "$ours"
@@ -248,6 +262,7 @@ apply() {
     if pgrep -u "$UID" -x xfce4-panel >/dev/null; then
         for file in 11 12 13; do xfce4-panel --plugin-event="genmon-$file:refresh:bool:true" 2>/dev/null; done
     fi
+    clean_icons "$icon_theme" "$old_icons"
     signature > "$state/applied"
 }
 

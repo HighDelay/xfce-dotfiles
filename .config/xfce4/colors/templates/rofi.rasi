@@ -1,3 +1,6 @@
+configuration {
+    icon-theme: "{{icon_theme}}";
+}
 * {
     background:     #{{panel}}95;
     background-alt: #{{base}}FF;

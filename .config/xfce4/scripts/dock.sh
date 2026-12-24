@@ -10,9 +10,8 @@ if [[ ! -e $marker ]]; then
         gsettings set "$dock" dock-items "['kitty.dockitem', 'thunar.dockitem', 'microsoft-edge.dockitem', 'discord.dockitem', 'xfce-settings-manager.dockitem']"
         gsettings set "$dock" position bottom
         gsettings set "$dock" gap-size 10
-        gsettings set "$dock" icon-size 44
-        gsettings set "$dock" zoom-enabled true
-        gsettings set "$dock" zoom-percent 135
+        gsettings set "$dock" icon-size 36
+        gsettings set "$dock" zoom-enabled false
         gsettings set "$dock" hide-mode none   # always visible; "intelligent" hides it behind windows
         gsettings set "$dock" previews-enabled true
         gsettings set "$dock" show-dock-item false

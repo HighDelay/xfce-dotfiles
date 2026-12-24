@@ -204,7 +204,7 @@ EOF
     printf 'x\n' > "$HOME/broken.png"
 
     # Every name that a template uses must exist in every palette.
-    names=$(cat "$HOME/.config/xfce4/colors/templates/"* | grep -oE '\{\{[a-z_]+' | tr -d '{' | sort -u | grep -vxE 'opacity|panel_background|panel_text')
+    names=$(cat "$HOME/.config/xfce4/colors/templates/"* | grep -oE '\{\{[a-z_]+' | tr -d '{' | sort -u | grep -vxE 'opacity|panel_background|panel_text|icon_theme')
     for palette in "$HOME/.config/xfce4/colors/"*.palette; do
         for name in $names; do grep -q "^$name " "$palette"; done
     done
@@ -218,7 +218,11 @@ EOF
     [[ $(cat "$gtk") == Crimson-Auto-1 && $(cat "$border") == Crimson-Auto-1 ]]
     grep -q 'cr_accent #3366CC' "$HOME/.local/share/themes/Crimson-Auto-1/gtk-3.0/gtk.css"
     bash "$HOME/.config/xfce4/scripts/panel-status.sh" mode | grep -q 'colors.sh" toggle'
+    # An icon theme left over from an earlier wallpaper, and one of the user's own
+    mkdir -p "$HOME/.local/share/icons/"Papirus-Dark-{teal,mine}-auto
+    : > "$HOME/.local/share/icons/Papirus-Dark-teal-auto/.made-by-xfce-dotfiles"
     bash "$colors" toggle
+    [[ ! -e $HOME/.local/share/icons/Papirus-Dark-teal-auto && -d $HOME/.local/share/icons/Papirus-Dark-mine-auto ]]
     [[ $(cat "$gtk") == Crimson-Auto-2 ]]
     grep -q 'mode light' "$state/settings"
     grep -q 'background_opacity 0.88' "$state/kitty.conf"
@@ -231,6 +235,7 @@ EOF
     if [[ -e /usr/share/icons/Papirus/48x48/places/folder-publicshare.svg ]]; then
         folder=$(readlink -f "$HOME/.local/share/icons/Papirus-Light-blue-auto/48x48/places/folder-publicshare.svg")
         [[ ${folder##*/} == folder-blue-* ]]
+        grep -q 'icon-theme: "Papirus-Light-blue-auto"' "$state/rofi.rasi"
     fi
     printf 'PASS: another wallpaper and light mode generate new themes\n'
 
