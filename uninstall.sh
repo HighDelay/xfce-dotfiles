@@ -52,7 +52,7 @@ checksums=()
 while IFS= read -r -d '' relative; do
     IFS= read -r -d '' checksum || die 'Incomplete installation manifest.'
     case "$relative" in
-        .config/*|.local/share/fonts/*|.local/share/themes/*|.local/share/plank/*|.xinitrc|.xprofile|.zshrc) ;;
+        .config/*|.local/share/fonts/*|.local/share/themes/*|.local/share/plank/*|Pictures/Wallpapers/*|.xinitrc|.xprofile|.zshrc) ;;
         *) die "Unexpected manifest path: $relative" ;;
     esac
     [[ /$relative/ != */../* && /$relative/ != */./* && $relative != *//* ]] || die 'Unsafe manifest path.'

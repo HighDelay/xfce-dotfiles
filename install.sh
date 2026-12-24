@@ -15,7 +15,7 @@ Install the XFCE dotfiles and packages on Arch Linux / Arch-based systems.
 Run as your normal user; package installation uses sudo when needed.
 
   --dry-run        Print planned commands and file changes without writing anything
-  --configs-only   Copy configs, theme, fonts, wallpaper and EasyEffects preset only
+  --configs-only   Copy configs, theme, fonts, wallpapers and EasyEffects preset only
   --packages-only  Install packages and oh-my-zsh only (includes a full system upgrade)
   -h, --help       Show this help
 
@@ -78,7 +78,11 @@ if "$configs"; then
         relative=${source#"$repo_dir/"}
         add_file "$source" "$HOME/$relative"
     done < <(find "$repo_dir/.config" "$repo_dir/.local/share" "$repo_dir/.xinitrc" "$repo_dir/.xprofile" "$repo_dir/.zshrc" -type f -print0)
-    add_file "$repo_dir/wallpaper.png" "$HOME/.config/xfce4/wallpaper.png"
+    # default.png is the starting wallpaper, see session-setup.sh
+    [[ -f $repo_dir/wallpapers/default.png ]] || die 'Missing wallpapers/default.png.'
+    while IFS= read -r -d '' source; do
+        add_file "$source" "$HOME/Pictures/Wallpapers/${source##*/}"
+    done < <(find "$repo_dir/wallpapers" -maxdepth 1 -type f ! -name '.*' -print0)
     add_file "$repo_dir/easyeffects-presets/HighDelay's EZFx Preset.json" "$HOME/.config/easyeffects/output/HighDelay's EZFx Preset.json"
     for target in "${targets[@]}" "$HOME/Pictures/.check" "$HOME/.local/state/xfce-dotfiles/backups/.check"; do
         check_parents "$target"

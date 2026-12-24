@@ -105,7 +105,10 @@ lifecycle)
     # The per-file logic is the same for every file, so leave out most theme assets.
     repo="$test_root/repo"
     mkdir -p "$repo/$theme"
-    cp -r "$repo_dir/".{config,xinitrc,xprofile,zshrc} "$repo_dir/"{install.sh,uninstall.sh,packages.txt,wallpaper.png,easyeffects-presets} "$repo/"
+    cp -r "$repo_dir/".{config,xinitrc,xprofile,zshrc} "$repo_dir/"{install.sh,uninstall.sh,packages.txt,easyeffects-presets} "$repo/"
+    mkdir "$repo/wallpapers"
+    printf 'default\n' > "$repo/wallpapers/default.png"
+    printf 'second\n' > "$repo/wallpapers/second one.jpg"
     cp -r "$repo_dir/.local/share/fonts" "$repo/.local/share/"
     cp "$repo_dir/$theme/index.theme" "$repo/$theme/"
 
@@ -116,10 +119,13 @@ lifecycle)
     mkdir -p "$HOME/.config/kitty"
     printf 'original config\n' > "$HOME/.config/kitty/kitty.conf"
     printf 'unrelated config\n' > "$HOME/.config/kitty/keep-me"
+    mkdir -p "$HOME/Pictures/Wallpapers"
+    printf 'mine\n' > "$HOME/Pictures/Wallpapers/mine.png"
     bash "$repo/install.sh" --configs-only > "$test_root/install.log"
     record=$(latest_record)
     [[ -n $record && -f $record/files/.config/kitty/kitty.conf ]]
     cmp "$repo/.config/kitty/kitty.conf" "$HOME/.config/kitty/kitty.conf"
+    cmp "$repo/wallpapers/second one.jpg" "$HOME/Pictures/Wallpapers/second one.jpg"
     printf 'PASS: backs up conflicting files\n'
 
     bash "$repo/install.sh" --configs-only > "$test_root/install.log"
@@ -138,6 +144,7 @@ lifecycle)
     bash "$repo/uninstall.sh" > "$test_root/uninstall.log"
     [[ $(cat "$HOME/.config/kitty/kitty.conf") == 'original config' ]]
     [[ -f $HOME/.config/kitty/keep-me && -f $record/manifest.uninstalled ]]
+    [[ $(ls "$HOME/Pictures/Wallpapers") == mine.png ]]
     [[ -f $record/files/.config/kitty/kitty.conf ]]
     bash "$repo/uninstall.sh" > "$test_root/uninstall.log"
     grep -q 'No recorded installation' "$test_root/uninstall.log"
@@ -146,8 +153,10 @@ lifecycle)
 full)
     bash "$repo_dir/install.sh" --configs-only > "$test_root/install.log"
     diff -r "$repo_dir/$theme" "$HOME/$theme"
-    diff -r "$repo_dir/.config/xfce4" "$HOME/.config/xfce4" --exclude=wallpaper.png
-    cmp "$repo_dir/wallpaper.png" "$HOME/.config/xfce4/wallpaper.png"
+    diff -r "$repo_dir/.config/xfce4" "$HOME/.config/xfce4"
+    diff -r "$repo_dir/wallpapers" "$HOME/Pictures/Wallpapers"
+    # The scripts must point at the wallpaper that was installed.
+    [[ $(grep -l 'Pictures/Wallpapers/default.png' "$HOME/.config/xfce4/scripts/"{colors,session-setup}.sh | wc -l) == 2 ]]
     [[ -x $HOME/.config/xfce4/scripts/panel-status.sh && -x $HOME/.config/rofi/powermenu/powermenu.sh ]]
     [[ -f $HOME/.xinitrc && -f $HOME/.xprofile && -f $HOME/.zshrc && -d $HOME/Pictures && ! -e $HOME/.git ]]
     printf 'PASS: full install copies the theme, XFCE settings and session files\n'
@@ -199,7 +208,7 @@ EOF
     for palette in "$HOME/.config/xfce4/colors/"*.palette; do
         for name in $names; do grep -q "^$name " "$palette"; done
     done
-    printf '%s\n' "$HOME/.config/xfce4/wallpaper.png" > "$image"
+    printf '%s\n' "$HOME/Pictures/Wallpapers/default.png" > "$image"
     bash "$colors" apply
     [[ $(cat "$gtk") == Crimson-Rose && ! -e $state/kitty.conf ]]
     printf 'PASS: the bundled wallpaper keeps the default colours\n'

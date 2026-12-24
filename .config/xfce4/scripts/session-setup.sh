@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Runs at login. XFCE stores wallpapers per monitor name, which cannot be known
 # in advance, so give any monitor without one of its own the bundled wallpaper.
-wallpaper="$HOME/.config/xfce4/wallpaper.png"
+wallpaper="$HOME/Pictures/Wallpapers/default.png"
 
 while read -r monitor; do
     base="/backdrop/screen0/monitor$monitor/workspace0"

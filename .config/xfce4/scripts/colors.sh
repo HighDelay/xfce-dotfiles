@@ -8,7 +8,7 @@
 #   colors.sh status                  show the current settings
 #   colors.sh watch                   follow wallpaper changes (started at login)
 #
-# The bundled wallpaper uses the Crimson Rose colours. Any other one gets its own from
+# The default wallpaper uses the Crimson Rose colours. Any other one gets its own from
 # matugen. The results are small generated themes on top of Crimson-Rose; no file that
 # the installer copied is changed.
 set -uo pipefail
@@ -19,7 +19,7 @@ state="$HOME/.local/state/xfce-dotfiles/colors"
 themes="$HOME/.local/share/themes"
 docks="$HOME/.local/share/plank/themes"
 icons="$HOME/.local/share/icons"
-bundled="$HOME/.config/xfce4/wallpaper.png"
+bundled="$HOME/Pictures/Wallpapers/default.png"
 dock=net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/
 marker=.made-by-xfce-dotfiles
 

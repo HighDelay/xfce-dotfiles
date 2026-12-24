@@ -14,7 +14,7 @@ bash install.sh --dry-run
 bash install.sh
 ```
 
-Script sẽ cập nhật hệ thống, cài các gói trong [`packages.txt`](packages.txt) cài zsh với oh-my-zsh rồi copy configs. File cũ được sao lưu trong `~/.local/state/xfce-dotfiles/backups/`.
+Script sẽ cập nhật hệ thống, cài các gói trong [`packages.txt`](packages.txt) cài zsh với oh-my-zsh rồi copy configs, và copy hình nền vào `~/Pictures/Wallpapers`. File cũ được sao lưu trong `~/.local/state/xfce-dotfiles/backups/`.
 
 ```shell
 bash install.sh --configs-only    # Chỉ copy configs

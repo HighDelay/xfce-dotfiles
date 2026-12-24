@@ -14,7 +14,7 @@ bash install.sh --dry-run
 bash install.sh
 ```
 
-This upgrades the system and installs everything in [`packages.txt`](packages.txt) with `yay` or `paru` (it builds `yay` if you have neither), sets up zsh, then copies the configs. Files it replaces are backed up in `~/.local/state/xfce-dotfiles/backups/`.
+This upgrades the system and installs everything in [`packages.txt`](packages.txt) with `yay` or `paru` (it builds `yay` if you have neither), sets up zsh, then copies the configs, and the [wallpapers](wallpapers) to `~/Pictures/Wallpapers`. Files it replaces are backed up in `~/.local/state/xfce-dotfiles/backups/`.
 
 ```shell
 bash install.sh --configs-only    # Copy files only
@@ -45,7 +45,7 @@ The GTK theme is a modified copy of Orchis-Red-Dark by vinceliuice, under GPL-3.
 
 ## Colours from your wallpaper
 
-Set a wallpaper in Settings > Desktop and the desktop takes its colours: GTK apps, window borders, panel, dock, Rofi, Kitty, notifications and folder icons. [matugen](https://github.com/InioX/matugen) picks them the way Material You does on Android. The bundled wallpaper keeps the crimson colours.
+Set a wallpaper in Settings > Desktop and the desktop takes its colours: GTK apps, window borders, panel, dock, Rofi, Kitty, notifications and folder icons. [matugen](https://github.com/InioX/matugen) picks them the way Material You does on Android. `default.png`, the starting wallpaper, keeps the crimson colours.
 
 The sun/moon button in the panel or `Super+Shift+T` switches between dark and light. For the rest there is a command:
 
