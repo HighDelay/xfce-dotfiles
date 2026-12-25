@@ -3,6 +3,16 @@
 
 My XFCE setup for Arch Linux, based on my [Hyprland/bspwm dotfiles](https://github.com/HighDelay/dotfiles). It keeps the same crimson colours, wallpaper, Rofi menus, Kitty config and most shortcuts, on a normal desktop with floating windows.
 
+![Default crimson look](screenshots/crimson-dark.jpg)
+
+The default look. With any other wallpaper, the colours change to match it:
+
+| Purple wallpaper, dark | Same wallpaper, light |
+| --- | --- |
+| ![Purple wallpaper, dark](screenshots/purple-dark.jpg) | ![Same wallpaper, light](screenshots/purple-light.jpg) |
+| **Green wallpaper, dark** | **Rofi app launcher** |
+| ![Green wallpaper, dark](screenshots/green-dark.jpg) | ![Rofi app launcher](screenshots/rofi.jpg) |
+
 ## Install
 
 Run as your normal user, from a TTY or any session other than XFCE (XFCE overwrites its settings when it closes):

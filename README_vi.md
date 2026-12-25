@@ -3,6 +3,16 @@
 
 Cấu hình XFCE của mình cho Arch Linux, dựa trên [dotfiles Hyprland/bspwm](https://github.com/HighDelay/dotfiles). Vẫn giữ tông màu đỏ, hình nền, menu Rofi, config Kitty và hầu hết phím tắt.
 
+![Giao diện mặc định](screenshots/crimson-dark.jpg)
+
+Giao diện mặc định. Đổi hình nền thì màu cũng đổi theo:
+
+| Hình nền tím, chế độ tối | Cùng hình nền, chế độ sáng |
+| --- | --- |
+| ![Hình nền tím, chế độ tối](screenshots/purple-dark.jpg) | ![Cùng hình nền, chế độ sáng](screenshots/purple-light.jpg) |
+| **Hình nền xanh, chế độ tối** | **Menu ứng dụng Rofi** |
+| ![Hình nền xanh, chế độ tối](screenshots/green-dark.jpg) | ![Menu ứng dụng Rofi](screenshots/rofi.jpg) |
+
 ## Cài đặt
 
 Chạy bằng user thường, từ TTY hoặc phiên khác không phải XFCE (XFCE sẽ ghi đè cài đặt khi thoát):
