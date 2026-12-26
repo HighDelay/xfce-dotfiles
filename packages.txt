@@ -74,4 +74,5 @@ rmpc
 
 # Vietnamese input
 fcitx5-im
-fcitx5-bamboo
+# AUR
+fcitx5-ngosen-bin
