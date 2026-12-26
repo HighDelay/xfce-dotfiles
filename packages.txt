@@ -32,6 +32,8 @@ thunar-archive-plugin
 tumbler
 ffmpegthumbnailer
 gvfs
+gvfs-smb
+sshfs
 
 # Look (the GTK theme is bundled in .local/share/themes)
 papirus-icon-theme
